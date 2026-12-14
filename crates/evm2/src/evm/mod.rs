@@ -2292,6 +2292,11 @@ impl<'a, T: EvmTypes> Host<T> for Evm<'a, T> {
             _non_exhaustive: (),
         })
     }
+
+    #[inline]
+    fn delegation_resolves_to_empty_code(&self, target: &Address) -> bool {
+        T::delegation_resolves_to_empty_code(self, target)
+    }
 }
 
 /// Loaded account information.
